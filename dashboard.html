@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="لوحة تحكم صالون جلامور - إدارة المواعيد والإحصائيات">
+    <title>لوحة التحكم - Glamour Salon</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="checkAdminAuth();">
+    <!-- Header -->
+    <header class="app-header">
+        <h2>لوحة التحكم 📊</h2>
+        <p>إدارة المواعيد والإحصائيات</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <!-- Statistics Cards -->
+        <section class="stats-section mb-4">
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="card text-center stats-card">
+                        <div class="card-body">
+                            <div class="stats-icon">📅</div>
+                            <h5 class="card-title">مواعيد اليوم</h5>
+                            <h3 class="stats-number" id="today-count">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card text-center stats-card">
+                        <div class="card-body">
+                            <div class="stats-icon">⏰</div>
+                            <h5 class="card-title">المواعيد القادمة</h5>
+                            <h3 class="stats-number" id="upcoming-count">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card text-center stats-card">
+                        <div class="card-body">
+                            <div class="stats-icon">💰</div>
+                            <h5 class="card-title">إجمالي الإيرادات</h5>
+                            <h3 class="stats-number"><span id="total-revenue">0</span> ر.س</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="card text-center stats-card">
+                        <div class="card-body">
+                            <div class="stats-icon">👥</div>
+                            <h5 class="card-title">إجمالي العملاء</h5>
+                            <h3 class="stats-number" id="total-clients">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters and Controls -->
+        <section class="controls-section mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label for="filter-service" class="form-label">فلترة حسب الخدمة</label>
+                            <select id="filter-service" class="form-select">
+                                <option value="all">جميع الخدمات</option>
+                                <option value="hair">قص الشعر</option>
+                                <option value="makeup">المكياج</option>
+                                <option value="nails">الأظافر</option>
+                                <option value="body">العناية بالجسم</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filter-date" class="form-label">فلترة حسب التاريخ</label>
+                            <input type="date" id="filter-date" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-book w-100" onclick="exportData()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                تصدير البيانات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments Table -->
+        <section class="appointments-table-section">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        جدول المواعيد
+                    </h5>
+                    <button class="btn btn-back btn-sm" onclick="AuthManager.logout(); window.location.href='index.html';">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16,17 21,12 16,7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        تسجيل خروج
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>رقم الحجز</th>
+                                    <th>اسم العميل</th>
+                                    <th>رقم الجوال</th>
+                                    <th>الخدمات</th>
+                                    <th>التاريخ</th>
+                                    <th>الوقت</th>
+                                    <th>السعر</th>
+                                    <th>الحالة</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-table">
+                                <!-- Appointments will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="empty-state" class="text-center py-5 d-none">
+                        <div class="mb-3">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-muted">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <h5 class="text-muted">لا توجد مواعيد</h5>
+                        <p class="text-muted">لم يتم حجز أي مواعيد بعد</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" aria-label="الرئيسية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9,22 9,12 15,12 15,22"/>
+            </svg>
+            الرئيسية
+        </a>
+        <a href="appointments.html" aria-label="المواعيد">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            المواعيد
+        </a>
+        <a href="dashboard.html" class="active" aria-label="لوحة التحكم">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            لوحة التحكم
+        </a>
+        <a href="contact.html" aria-label="تواصل معنا">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            تواصل معنا
+        </a>
+    </nav>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Dashboard Enhancement Script -->
+    <script>
+        // Enhanced dashboard functionality
+        function exportData() {
+            const appointments = AppointmentManager.appointments;
+            if (appointments.length === 0) {
+                NotificationManager.showToast('لا توجد بيانات للتصدير', 'error');
+                return;
+            }
+
+            // Create CSV content
+            const headers = ['رقم الحجز', 'اسم العميل', 'رقم الجوال', 'الخدمات', 'التاريخ', 'الوقت', 'السعر', 'تاريخ الحجز'];
+            const csvContent = [
+                headers.join(','),
+                ...appointments.map(apt => [
+                    apt.id,
+                    apt.name,
+                    apt.phone,
+                    apt.services.map(s => s.label).join(' + '),
+                    apt.date,
+                    apt.time,
+                    apt.price,
+                    new Date(apt.createdAt).toLocaleDateString('ar-SA')
+                ].join(','))
+            ].join('\n');
+
+            // Download file
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `glamour_appointments_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            NotificationManager.showToast('تم تصدير البيانات بنجاح');
+        }
+
+        // Enhanced dashboard rendering
+        class EnhancedUIManager extends UIManager {
+            static renderDashboard() {
+                const tableBody = document.getElementById('dashboard-table');
+                const emptyState = document.getElementById('empty-state');
+                if (!tableBody) return;
+
+                const filter = document.getElementById('filter-service')?.value || 'all';
+                const dateFilter = document.getElementById('filter-date')?.value;
+                
+                tableBody.innerHTML = '';
+
+                let filteredAppointments = AppointmentManager.appointments;
+                
+                // Apply service filter
+                if (filter !== 'all') {
+                    filteredAppointments = filteredAppointments.filter(apt =>
+                        apt.services.some(service => service.key?.startsWith(filter))
+                    );
+                }
+
+                // Apply date filter
+                if (dateFilter) {
+                    filteredAppointments = filteredAppointments.filter(apt => apt.date === dateFilter);
+                }
+
+                if (filteredAppointments.length === 0) {
+                    emptyState.classList.remove('d-none');
+                    return;
+                } else {
+                    emptyState.classList.add('d-none');
+                }
+
+                const sortedAppointments = filteredAppointments.sort((a, b) =>
+                    new Date(a.date + 'T' + a.time) - new Date(b.date + 'T' + b.time)
+                );
+
+                sortedAppointments.forEach((appointment, index) => {
+                    const row = document.createElement('tr');
+                    const appointmentDateTime = new Date(appointment.date + 'T' + appointment.time);
+                    const isPast = appointmentDateTime < new Date();
+                    
+                    row.className = isPast ? 'table-past' : 'table-upcoming';
+                    
+                    const statusBadge = isPast ? 
+                        '<span class="badge bg-secondary">منتهي</span>' : 
+                        '<span class="badge bg-success">قادم</span>';
+                    
+                    row.innerHTML = `
+                        <td><strong>#${appointment.id}</strong></td>
+                        <td>${appointment.name}</td>
+                        <td><a href="tel:${appointment.phone}" class="text-decoration-none">${appointment.phone}</a></td>
+                        <td><small>${appointment.services.map(s => s.label).join(', ')}</small></td>
+                        <td>${appointment.date}</td>
+                        <td>${appointment.time}</td>
+                        <td><strong>${appointment.price} ر.س</strong></td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <button class="btn btn-sm btn-danger" onclick="AppointmentManager.deleteAppointment(${appointment.id})" aria-label="إلغاء الموعد">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3,6 5,6 21,6"/>
+                                    <path d="M19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"/>
+                                </svg>
+                            </button>
+                        </td>
+                    `;
+
+                    tableBody.appendChild(row);
+                    
+                    // Add animation
+                    setTimeout(() => {
+                        AnimationManager.slideIn(row);
+                    }, index * 30);
+                });
+
+                // Update stats
+                this.updateStats();
+                this.updateClientCount();
+            }
+
+            static updateClientCount() {
+                const uniqueClients = new Set(AppointmentManager.appointments.map(apt => apt.phone)).size;
+                const element = document.getElementById('total-clients');
+                if (element) {
+                    element.textContent = uniqueClients;
+                }
+            }
+        }
+
+        // Override the original UIManager
+        UIManager.renderDashboard = EnhancedUIManager.renderDashboard;
+        UIManager.updateClientCount = EnhancedUIManager.updateClientCount;
+
+        // Add event listeners for filters
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateFilter = document.getElementById('filter-date');
+            if (dateFilter) {
+                dateFilter.addEventListener('change', UIManager.renderDashboard);
+            }
+
+            // Add animation to stats cards
+            const statsCards = document.querySelectorAll('.stats-card');
+            statsCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('scale-in');
+            });
+        });
+    </script>
+</body>
+</html>
+

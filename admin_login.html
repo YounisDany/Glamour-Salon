@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="تسجيل دخول إدارة صالون جلامور">
+    <title>تسجيل دخول الإدارة - Glamour Salon</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <img src="img/logo.svg" class="logo" alt="Glamour Salon Logo">
+        <h2>تسجيل دخول الإدارة 🔐</h2>
+        <p>للوصول إلى لوحة التحكم</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="login-box">
+            <div class="text-center mb-4">
+                <div class="admin-icon mb-3">👩‍💼</div>
+                <h4>مرحباً بك في لوحة التحكم</h4>
+                <p class="text-muted">يرجى إدخال كلمة المرور للمتابعة</p>
+            </div>
+            
+            <form id="admin-login-form" class="needs-validation" novalidate>
+                <div class="mb-4">
+                    <label for="admin-pass" class="form-label">كلمة المرور</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="admin-pass" placeholder="أدخل كلمة المرور" required>
+                        <button class="btn btn-outline-secondary" type="button" id="toggle-password" aria-label="إظهار/إخفاء كلمة المرور">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="invalid-feedback">
+                        يرجى إدخال كلمة المرور
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button class="btn btn-book" type="submit">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                            <polyline points="10,17 15,12 10,7"/>
+                            <line x1="15" y1="12" x2="3" y2="12"/>
+                        </svg>
+                        تسجيل الدخول
+                    </button>
+                    <a href="index.html" class="btn btn-back">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                            <path d="M19 12H5"/>
+                            <polyline points="12,19 5,12 12,5"/>
+                        </svg>
+                        العودة للرئيسية
+                    </a>
+                </div>
+            </form>
+            
+            <div class="footer-note text-center mt-4">
+                <small class="text-muted">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    هذه المنطقة مخصصة للإدارة فقط
+                </small>
+            </div>
+        </div>
+    </main>
+
+    <!-- Security Features -->
+    <div class="security-features">
+        <div class="container">
+            <div class="row g-3 text-center">
+                <div class="col-md-4">
+                    <div class="security-item">
+                        <div class="security-icon">🔒</div>
+                        <h6>حماية متقدمة</h6>
+                        <small class="text-muted">تشفير البيانات</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="security-item">
+                        <div class="security-icon">🛡️</div>
+                        <h6>أمان عالي</h6>
+                        <small class="text-muted">حماية من الاختراق</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="security-item">
+                        <div class="security-icon">👁️</div>
+                        <h6>مراقبة مستمرة</h6>
+                        <small class="text-muted">تسجيل العمليات</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Login Enhancement Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('admin-login-form');
+            const passwordInput = document.getElementById('admin-pass');
+            const toggleButton = document.getElementById('toggle-password');
+            
+            // Password toggle functionality
+            if (toggleButton && passwordInput) {
+                toggleButton.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    
+                    // Update icon
+                    const icon = toggleButton.querySelector('svg');
+                    if (type === 'text') {
+                        icon.innerHTML = `
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                        `;
+                    } else {
+                        icon.innerHTML = `
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        `;
+                    }
+                });
+            }
+            
+            // Form submission
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    
+                    if (!form.checkValidity()) {
+                        event.stopPropagation();
+                        form.classList.add('was-validated');
+                        return;
+                    }
+                    
+                    const password = passwordInput.value;
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    
+                    // Add loading state
+                    submitButton.classList.add('loading');
+                    submitButton.disabled = true;
+                    
+                    // Simulate authentication delay
+                    setTimeout(() => {
+                        if (AuthManager.login(password)) {
+                            // Success animation
+                            submitButton.innerHTML = `
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                    <polyline points="20,6 9,17 4,12"/>
+                                </svg>
+                                تم تسجيل الدخول
+                            `;
+                            
+                            setTimeout(() => {
+                                window.location.href = 'dashboard.html';
+                            }, 1000);
+                        } else {
+                            // Error state
+                            submitButton.classList.remove('loading');
+                            submitButton.disabled = false;
+                            passwordInput.classList.add('is-invalid');
+                            
+                            // Shake animation
+                            form.classList.add('shake');
+                            setTimeout(() => {
+                                form.classList.remove('shake');
+                            }, 500);
+                        }
+                    }, 1000);
+                });
+            }
+            
+            // Focus on password input
+            if (passwordInput) {
+                passwordInput.focus();
+            }
+            
+            // Add animations
+            const loginBox = document.querySelector('.login-box');
+            if (loginBox) {
+                loginBox.classList.add('scale-in');
+            }
+            
+            const securityItems = document.querySelectorAll('.security-item');
+            securityItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1 + 0.5}s`;
+                item.classList.add('fade-in');
+            });
+        });
+    </script>
+    
+    <!-- Additional CSS for login page -->
+    <style>
+        .admin-icon {
+            font-size: 3rem;
+            opacity: 0.8;
+        }
+        
+        .security-features {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .security-item {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 1rem;
+        }
+        
+        .security-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .input-group .btn-outline-secondary {
+            border-color: var(--border-light);
+        }
+        
+        .input-group .btn-outline-secondary:hover {
+            background-color: var(--light-purple);
+            border-color: var(--primary-purple);
+        }
+        
+        @media (max-width: 768px) {
+            .security-features {
+                position: static;
+                margin-top: 2rem;
+            }
+            
+            .login-box {
+                margin: 2rem auto;
+            }
+        }
+    </style>
+</body>
+</html>
+

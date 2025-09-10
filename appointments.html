@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="احجزي موعدك في صالون جلامور للتجميل - خدمات الشعر والمكياج والأظافر">
+    <title>حجز موعد - Glamour Salon</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <h2>احجزي موعد ✨</h2>
+        <p>اختاري الخدمة والوقت المناسب لك</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <!-- Booking Form -->
+        <section class="booking-section">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4 class="card-title mb-3">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        معلومات الحجز
+                    </h4>
+                    
+                    <form id="booking-form" class="needs-validation" novalidate>
+                        <!-- Personal Information -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6">
+                                <label for="name" class="form-label">الاسم الكامل</label>
+                                <input name="name" id="name" class="form-control" placeholder="أدخلي اسمك الكامل" required>
+                                <div class="invalid-feedback">
+                                    يرجى إدخال الاسم
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="phone" class="form-label">رقم الجوال</label>
+                                <input name="phone" id="phone" class="form-control" placeholder="05xxxxxxxx" required pattern="[0-9+\-\s()]+">
+                                <div class="invalid-feedback">
+                                    يرجى إدخال رقم جوال صحيح
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date and Time -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-6 col-md-3">
+                                <label for="date" class="form-label">التاريخ</label>
+                                <input name="date" id="date" type="date" class="form-control" required>
+                                <div class="invalid-feedback">
+                                    يرجى اختيار التاريخ
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="time" class="form-label">الوقت</label>
+                                <select name="time" id="time" class="form-select" required>
+                                    <option value="">اختاري الوقت</option>
+                                    <option value="09:00">9:00 صباحاً</option>
+                                    <option value="10:00">10:00 صباحاً</option>
+                                    <option value="11:00">11:00 صباحاً</option>
+                                    <option value="12:00">12:00 ظهراً</option>
+                                    <option value="13:00">1:00 ظهراً</option>
+                                    <option value="14:00">2:00 ظهراً</option>
+                                    <option value="15:00">3:00 عصراً</option>
+                                    <option value="16:00">4:00 عصراً</option>
+                                    <option value="17:00">5:00 عصراً</option>
+                                    <option value="18:00">6:00 مساءً</option>
+                                    <option value="19:00">7:00 مساءً</option>
+                                    <option value="20:00">8:00 مساءً</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    يرجى اختيار الوقت
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Services Selection -->
+                        <div class="mb-4">
+                            <label class="form-label">اختاري الخدمات (يمكن اختيار أكثر من خدمة)</label>
+                            <div class="row g-2">
+                                <!-- Hair Services -->
+                                <div class="col-12">
+                                    <h6 class="text-muted mb-2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                            <path d="M12 2C8 2 5 5 5 9c0 2 1 4 3 5v6c0 1 1 2 2 2h4c1 0 2-1 2-2v-6c2-1 3-3 3-5 0-4-3-7-7-7z"/>
+                                        </svg>
+                                        خدمات الشعر
+                                    </h6>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="hair_short" id="s1">
+                                        <label class="form-check-label" for="s1">
+                                            قص قصير <span class="price">150 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="hair_long" id="s2">
+                                        <label class="form-check-label" for="s2">
+                                            قص طويل <span class="price">200 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="hair_layered" id="s3">
+                                        <label class="form-check-label" for="s3">
+                                            قص متدرج <span class="price">180 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Makeup Services -->
+                                <div class="col-12 mt-3">
+                                    <h6 class="text-muted mb-2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                            <circle cx="12" cy="12" r="3"/>
+                                            <path d="M12 1v6m0 6v6"/>
+                                        </svg>
+                                        خدمات المكياج
+                                    </h6>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="makeup_soft" id="s4">
+                                        <label class="form-check-label" for="s4">
+                                            مكياج ناعم <span class="price">120 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="makeup_party" id="s5">
+                                        <label class="form-check-label" for="s5">
+                                            مكياج سهرة <span class="price">220 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="makeup_bride" id="s6">
+                                        <label class="form-check-label" for="s6">
+                                            مكياج عرائس <span class="price">450 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Nails Services -->
+                                <div class="col-12 mt-3">
+                                    <h6 class="text-muted mb-2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                            <path d="M18 10c0-4-2-8-6-8s-6 4-6 8c0 4 2 8 6 8s6-4 6-8z"/>
+                                        </svg>
+                                        خدمات الأظافر
+                                    </h6>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="nails_manicure" id="s7">
+                                        <label class="form-check-label" for="s7">
+                                            مانيكير <span class="price">80 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="nails_pedicure" id="s8">
+                                        <label class="form-check-label" for="s8">
+                                            باديكير <span class="price">90 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="nails_art" id="s9">
+                                        <label class="form-check-label" for="s9">
+                                            تصاميم أظافر <span class="price">110 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Body Services -->
+                                <div class="col-12 mt-3">
+                                    <h6 class="text-muted mb-2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                        </svg>
+                                        خدمات العناية بالجسم
+                                    </h6>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="body_massage" id="s10">
+                                        <label class="form-check-label" for="s10">
+                                            مساج <span class="price">250 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="body_scrub" id="s11">
+                                        <label class="form-check-label" for="s11">
+                                            تقشير <span class="price">160 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="form-check service-option">
+                                        <input class="form-check-input" type="checkbox" name="service" value="body_skin" id="s12">
+                                        <label class="form-check-label" for="s12">
+                                            عناية بالبشرة <span class="price">200 ر.س</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Total Price Display -->
+                        <div class="alert alert-info d-none" id="total-price-alert">
+                            <strong>إجمالي التكلفة: <span id="total-price">0</span> ر.س</strong>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-book flex-fill" type="submit">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                    <path d="M20 6L9 17l-5-5"/>
+                                </svg>
+                                احجزي الآن
+                            </button>
+                            <button type="reset" class="btn btn-back">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                    <path d="M3 6h18"/>
+                                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                </svg>
+                                تفريغ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments List -->
+        <section class="appointments-list-section">
+            <h4 class="mb-3">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                    <path d="M8 2v4"/>
+                    <path d="M16 2v4"/>
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <path d="M3 10h18"/>
+                </svg>
+                مواعيدك المحجوزة
+            </h4>
+            <div id="appointmentsList" class="list-group">
+                <!-- Appointments will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" aria-label="الرئيسية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9,22 9,12 15,12 15,22"/>
+            </svg>
+            الرئيسية
+        </a>
+        <a href="appointments.html" class="active" aria-label="المواعيد">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            المواعيد
+        </a>
+        <a href="dashboard.html" aria-label="لوحة التحكم">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/>
+                <rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            لوحة التحكم
+        </a>
+        <a href="contact.html" aria-label="تواصل معنا">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            تواصل معنا
+        </a>
+    </nav>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Enhanced Features Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date to today
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+
+            // Calculate total price dynamically
+            const serviceCheckboxes = document.querySelectorAll('input[name="service"]');
+            const totalPriceAlert = document.getElementById('total-price-alert');
+            const totalPriceSpan = document.getElementById('total-price');
+            
+            const servicePrices = {
+                'hair_short': 150,
+                'hair_long': 200,
+                'hair_layered': 180,
+                'makeup_soft': 120,
+                'makeup_party': 220,
+                'makeup_bride': 450,
+                'nails_manicure': 80,
+                'nails_pedicure': 90,
+                'nails_art': 110,
+                'body_massage': 250,
+                'body_scrub': 160,
+                'body_skin': 200
+            };
+
+            function updateTotalPrice() {
+                let total = 0;
+                const checkedServices = document.querySelectorAll('input[name="service"]:checked');
+                
+                checkedServices.forEach(checkbox => {
+                    total += servicePrices[checkbox.value] || 0;
+                });
+
+                if (total > 0) {
+                    totalPriceSpan.textContent = total;
+                    totalPriceAlert.classList.remove('d-none');
+                } else {
+                    totalPriceAlert.classList.add('d-none');
+                }
+            }
+
+            serviceCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateTotalPrice);
+            });
+
+            // Form validation
+            const form = document.getElementById('booking-form');
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    const checkedServices = document.querySelectorAll('input[name="service"]:checked');
+                    
+                    if (checkedServices.length === 0) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        
+                        // Show custom error for services
+                        const servicesSection = document.querySelector('.row.g-2');
+                        if (servicesSection) {
+                            servicesSection.classList.add('border', 'border-danger', 'rounded', 'p-2');
+                            setTimeout(() => {
+                                servicesSection.classList.remove('border', 'border-danger', 'rounded', 'p-2');
+                            }, 3000);
+                        }
+                        
+                        NotificationManager.showToast('يرجى اختيار خدمة واحدة على الأقل', 'error');
+                    }
+                    
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    
+                    form.classList.add('was-validated');
+                });
+            }
+
+            // Add animation to service options
+            const serviceOptions = document.querySelectorAll('.service-option');
+            serviceOptions.forEach((option, index) => {
+                option.style.animationDelay = `${index * 0.05}s`;
+                option.classList.add('fade-in');
+            });
+        });
+    </script>
+</body>
+</html>
+
